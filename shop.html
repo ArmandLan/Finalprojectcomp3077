@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop All | SoleMate</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .shop-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        .shop-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .filters {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .filter-group select, .filter-group input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .brand-filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .brand-filter-btn {
+            background: #f0f0f0;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .brand-filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+        
+        .page-btn {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        
+        .page-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">🚚 Free shipping on orders over $100 | 30-Day Return Policy</div>
+    
+    <nav class="navbar">
+        <div class="logo">Sole<span>Mate</span> 👟</div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search shoes...">
+            <button onclick="searchProducts()">🔍</button>
+        </div>
+        <div class="nav-icons">
+            <a href="wishlist.html">❤️</a>
+            <a href="cart.html">🛒 <span id="cartCount" class="cart-count">0</span></a>
+            <a href="login.html">👤</a>
+        </div>
+    </nav>
+    
+    <div class="categories">
+        <a href="index.html">Home</a>
+        <a href="shop.html" style="color:#667eea;">Shop All</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </div>
+    
+    <div class="shop-header">
+        <h1>Shop All Footwear</h1>
+        <p>Discover our complete collection of premium shoes</p>
+    </div>
+    
+    <div class="featured">
+        <div class="filters">
+            <div class="brand-filters" id="brandFilters">
+                <button class="brand-filter-btn active" onclick="filterByBrand('all')">All</button>
+                <button class="brand-filter-btn" onclick="filterByBrand('Nike')">Nike</button>
+                <button class="brand-filter-btn" onclick="filterByBrand('Adidas')">Adidas</button>
+                <button class="brand-filter-btn" onclick="filterByBrand('Puma')">Puma</button>
+                <button class="brand-filter-btn" onclick="filterByBrand('New Balance')">New Balance</button>
+            </div>
+            <div class="filter-group">
+                <label>Sort by:</label>
+                <select id="sortSelect" onchange="sortProducts()">
+                    <option value="default">Default</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating">Highest Rated</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="product-grid" id="productGrid"></div>
+        
+        <div class="pagination" id="pagination"></div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section"><h3>SoleMate</h3><p>Premium footwear destination.</p></div>
+            <div class="footer-section"><h3>Quick Links</h3><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+            <div class="footer-section"><h3>Customer Service</h3><a href="faq.html">FAQs</a><a href="returns.html">Returns</a></div>
+            <div class="footer-section"><h3>Contact</h3><p>📧 support@solemate.com</p><p>📞 (519) 555-0123</p></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 SoleMate. All rights reserved.</p></div>
+    </footer>
+    
+    <script src="assets/js/main.js"></script>
+    <script>
+        let currentBrand = 'all';
+        let currentSort = 'default';
+        
+        function filterByBrand(brand) {
+            currentBrand = brand;
+            document.querySelectorAll('.brand-filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            displayFilteredProducts();
+        }
+        
+        function sortProducts() {
+            currentSort = document.getElementById('sortSelect').value;
+            displayFilteredProducts();
+        }
+        
+        function displayFilteredProducts() {
+            let filtered = [...products];
+            if (currentBrand !== 'all') {
+                filtered = filtered.filter(p => p.brand === currentBrand);
+            }
+            
+            if (currentSort === 'price-low') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (currentSort === 'price-high') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (currentSort === 'rating') {
+                filtered.sort((a, b) => b.rating - a.rating);
+            }
+            
+            const productGrid = document.getElementById('productGrid');
+            productGrid.innerHTML = filtered.map(product => `
+                <div class="product-card">
+                    <div class="product-image">
+                        ${product.sale ? '<div class="sale-badge">SALE</div>' : ''}
+                        <img src="${product.image}" alt="${product.name}" onerror="this.src='https://via.placeholder.com/300x250'">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">${product.brand}</div>
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-rating">${'⭐'.repeat(Math.floor(product.rating))} ${product.rating}</div>
+                        <div class="product-price">$${product.price.toFixed(2)}</div>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">🛒 Add to Cart</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        displayFilteredProducts();
+    </script>
+</body>
+</html>

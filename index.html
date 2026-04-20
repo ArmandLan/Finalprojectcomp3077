@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoleMate | Premium Footwear E-Commerce</title>
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        🚚 Free shipping on orders over $100 | 30-Day Return Policy
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">Sole<span>Mate</span> 👟</div>
+        
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search for shoes, brands..." onkeyup="searchProducts()">
+            <button onclick="searchProducts()">🔍 Search</button>
+        </div>
+        
+        <div class="nav-icons">
+            <a href="wishlist.html">❤️</a>
+            <a href="cart.html">🛒 <span id="cartCount" class="cart-count">0</span></a>
+            <a href="login.html">👤</a>
+        </div>
+    </nav>
+
+    <!-- Navigation Menu -->
+    <div class="categories">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop All</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- Hero Banner -->
+    <div class="hero">
+        <h1>Step Into Style</h1>
+        <p>Discover the latest collection of premium footwear</p>
+        <a href="shop.html" class="btn">Shop Now →</a>
+    </div>
+
+    <!-- Featured Products -->
+    <div class="featured" id="products">
+        <h2 class="section-title">🔥 Featured Products</h2>
+        <div class="product-grid" id="productGrid">
+            <div class="loading"></div>
+        </div>
+    </div>
+
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+        <h2>Summer Sale!</h2>
+        <p>Get up to 40% off on selected items</p>
+        <a href="shop.html?filter=sale" class="btn">Shop Sale →</a>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="newsletter">
+        <h2>Subscribe to Our Newsletter</h2>
+        <p>Get exclusive offers and new arrivals straight to your inbox</p>
+        <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+            <input type="email" id="newsletterEmail" placeholder="Enter your email" required>
+            <button type="submit" class="btn">Subscribe</button>
+        </form>
+        <div id="newsletterMessage"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SoleMate</h3>
+                <p>Your premium destination for quality footwear.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="size-guide.html">Size Guide</a>
+                <a href="shipping.html">Shipping Info</a>
+            </div>
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <a href="faq.html">FAQs</a>
+                <a href="returns.html">Returns</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📧 support@solemate.com</p>
+                <p>📞 (519) 555-0123</p>
+                <p>📍 Windsor, ON, Canada</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SoleMate E-Commerce. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- External JavaScript -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

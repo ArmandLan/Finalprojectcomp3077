@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | SoleMate</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .checkout-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .checkout-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .order-summary {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .order-total {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #e94560;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid #ddd;
+        }
+        
+        @media (max-width: 768px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">🚚 Free shipping on orders over $100 | 30-Day Return Policy</div>
+    
+    <nav class="navbar">
+        <div class="logo">Sole<span>Mate</span> 👟</div>
+        <div class="search-bar"><input type="text" placeholder="Search..."><button>🔍</button></div>
+        <div class="nav-icons">
+            <a href="wishlist.html">❤️</a>
+            <a href="cart.html">🛒 <span id="cartCount" class="cart-count">0</span></a>
+            <a href="login.html">👤</a>
+        </div>
+    </nav>
+    
+    <div class="categories">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop All</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </div>
+    
+    <div class="checkout-container">
+        <div class="checkout-form">
+            <h2>Shipping Information</h2>
+            <form id="checkoutForm" onsubmit="processOrder(event)">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="fullname" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone *</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div class="form-group">
+                    <label>Address *</label>
+                    <input type="text" id="address" required>
+                </div>
+                <div class="form-group">
+                    <label>City *</label>
+                    <input type="text" id="city" required>
+                </div>
+                <div class="form-group">
+                    <label>Postal Code *</label>
+                    <input type="text" id="postal" required>
+                </div>
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select id="payment">
+                        <option>Credit Card</option>
+                        <option>PayPal</option>
+                        <option>Debit Card</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn" style="width:100%">Place Order</button>
+            </form>
+        </div>
+        
+        <div class="order-summary">
+            <h3>Order Summary</h3>
+            <div id="orderItems"></div>
+            <div class="order-total" id="orderTotal"></div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section"><h3>SoleMate</h3><p>Premium footwear destination.</p></div>
+            <div class="footer-section"><h3>Quick Links</h3><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+            <div class="footer-section"><h3>Customer Service</h3><a href="faq.html">FAQs</a><a href="returns.html">Returns</a></div>
+            <div class="footer-section"><h3>Contact</h3><p>📧 support@solemate.com</p><p>📞 (519) 555-0123</p></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 SoleMate. All rights reserved.</p></div>
+    </footer>
+    
+    <script src="assets/js/main.js"></script>
+    <script>
+        function displayOrderSummary() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const orderItemsDiv = document.getElementById('orderItems');
+            const orderTotalDiv = document.getElementById('orderTotal');
+            
+            if (cart.length === 0) {
+                orderItemsDiv.innerHTML = '<p>Your cart is empty</p>';
+                orderTotalDiv.innerHTML = '$0.00';
+                return;
+            }
+            
+            let total = 0;
+            let itemsHtml = '';
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                itemsHtml += `<div class="order-item"><span>${item.name} x${item.quantity}</span><span>$${itemTotal.toFixed(2)}</span></div>`;
+            });
+            
+            orderItemsDiv.innerHTML = itemsHtml;
+            orderTotalDiv.innerHTML = `Total: $${total.toFixed(2)}`;
+        }
+        
+        function processOrder(event) {
+            event.preventDefault();
+            
+            // Validate form
+            const fullname = document.getElementById('fullname').value;
+            const email = document.getElementById('email').value;
+            const address = document.getElementById('address').value;
+            
+            if (!fullname || !email || !address) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Process order
+            alert('Order placed successfully! Thank you for shopping with SoleMate.');
+            localStorage.removeItem('cart');
+            window.location.href = 'index.html';
+        }
+        
+        displayOrderSummary();
+        updateCartCount();
+    </script>
+</body>
+</html>

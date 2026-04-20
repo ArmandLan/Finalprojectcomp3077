@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | SoleMate</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .cart-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        
+        .cart-header {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr 1fr;
+            background: #f8f9fa;
+            padding: 1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .cart-item {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr 1fr;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-product {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .cart-item-product img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        
+        .quantity-input {
+            width: 60px;
+            padding: 5px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .remove-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .cart-summary {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            text-align: right;
+        }
+        
+        .cart-total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e94560;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 3rem;
+        }
+        
+        .checkout-btn {
+            background: #4CAF50;
+            margin-left: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">🚚 Free shipping on orders over $100 | 30-Day Return Policy</div>
+    
+    <nav class="navbar">
+        <div class="logo">Sole<span>Mate</span> 👟</div>
+        <div class="search-bar"><input type="text" placeholder="Search..."><button>🔍</button></div>
+        <div class="nav-icons">
+            <a href="wishlist.html">❤️</a>
+            <a href="cart.html">🛒 <span id="cartCount" class="cart-count">0</span></a>
+            <a href="login.html">👤</a>
+        </div>
+    </nav>
+    
+    <div class="categories">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop All</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </div>
+    
+    <div class="cart-container">
+        <h1>Shopping Cart</h1>
+        <div id="cartContent"></div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section"><h3>SoleMate</h3><p>Premium footwear destination.</p></div>
+            <div class="footer-section"><h3>Quick Links</h3><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+            <div class="footer-section"><h3>Customer Service</h3><a href="faq.html">FAQs</a><a href="returns.html">Returns</a></div>
+            <div class="footer-section"><h3>Contact</h3><p>📧 support@solemate.com</p><p>📞 (519) 555-0123</p></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 SoleMate. All rights reserved.</p></div>
+    </footer>
+    
+    <script src="assets/js/main.js"></script>
+    <script>
+        function displayCart() {
+            const cartContainer = document.getElementById('cartContent');
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            
+            if (cart.length === 0) {
+                cartContainer.innerHTML = '<div class="empty-cart"><h2>Your cart is empty</h2><p>Add some shoes to your cart!</p><a href="shop.html" class="btn">Continue Shopping</a></div>';
+                return;
+            }
+            
+            let total = 0;
+            let html = '<div class="cart-header"><div>Product</div><div>Price</div><div>Quantity</div><div>Total</div></div>';
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-product">
+                            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/80'">
+                            <div><strong>${item.name}</strong><br><small>${item.brand}</small></div>
+                        </div>
+                        <div>$${item.price.toFixed(2)}</div>
+                        <div><input type="number" class="quantity-input" value="${item.quantity}" min="1" onchange="updateQuantity(${item.id}, this.value)"></div>
+                        <div>$${itemTotal.toFixed(2)} <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button></div>
+                    </div>
+                `;
+            });
+            
+            html += `
+                <div class="cart-summary">
+                    <h3>Order Summary</h3>
+                    <p>Subtotal: <strong>$${total.toFixed(2)}</strong></p>
+                    <p>Shipping: <strong>Free</strong></p>
+                    <p class="cart-total">Total: $${total.toFixed(2)}</p>
+                    <a href="checkout.html" class="btn">Proceed to Checkout</a>
+                    <a href="shop.html" class="btn checkout-btn">Continue Shopping</a>
+                </div>
+            `;
+            
+            cartContainer.innerHTML = html;
+        }
+        
+        function updateQuantity(productId, newQuantity) {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const item = cart.find(i => i.id === productId);
+            if (item) {
+                item.quantity = parseInt(newQuantity);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                displayCart();
+                updateCartCount();
+            }
+        }
+        
+        function removeFromCart(productId) {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            cart = cart.filter(i => i.id !== productId);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            displayCart();
+            updateCartCount();
+            showNotification('Item removed from cart');
+        }
+        
+        displayCart();
+    </script>
+</body>
+</html>

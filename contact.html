@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | SoleMate</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .contact-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        .contact-info {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+        
+        .contact-info h3 {
+            color: #667eea;
+            margin: 1rem 0 0.5rem;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">🚚 Free shipping on orders over $100 | 30-Day Return Policy</div>
+    
+    <nav class="navbar">
+        <div class="logo">Sole<span>Mate</span> 👟</div>
+        <div class="search-bar"><input type="text" placeholder="Search..."><button>🔍</button></div>
+        <div class="nav-icons">
+            <a href="wishlist.html">❤️</a>
+            <a href="cart.html">🛒 <span id="cartCount" class="cart-count">0</span></a>
+            <a href="login.html">👤</a>
+        </div>
+    </nav>
+    
+    <div class="categories">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop All</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" style="color:#667eea;">Contact</a>
+    </div>
+    
+    <div class="contact-container">
+        <div class="contact-info">
+            <h2>Get in Touch</h2>
+            <p>Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+            
+            <h3>📍 Address</h3>
+            <p>University of Windsor<br>401 Sunset Ave<br>Windsor, ON N9B 3P4</p>
+            
+            <h3>📧 Email</h3>
+            <p>support@solemate.com</p>
+            
+            <h3>📞 Phone</h3>
+            <p>(519) 555-0123</p>
+            
+            <h3>⏰ Business Hours</h3>
+            <p>Monday - Friday: 9am - 6pm<br>Saturday: 10am - 4pm<br>Sunday: Closed</p>
+        </div>
+        
+        <div class="contact-form">
+            <h2>Send Us a Message</h2>
+            <form onsubmit="sendMessage(event)">
+                <div class="form-group">
+                    <label>Your Name *</label>
+                    <input type="text" id="contactName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="contactEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Subject *</label>
+                    <input type="text" id="contactSubject" required>
+                </div>
+                <div class="form-group">
+                    <label>Message *</label>
+                    <textarea id="contactMessage" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width:100%">Send Message</button>
+            </form>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section"><h3>SoleMate</h3><p>Premium footwear destination.</p></div>
+            <div class="footer-section"><h3>Quick Links</h3><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+            <div class="footer-section"><h3>Customer Service</h3><a href="faq.html">FAQs</a><a href="returns.html">Returns</a></div>
+            <div class="footer-section"><h3>Contact</h3><p>📧 support@solemate.com</p><p>📞 (519) 555-0123</p></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 SoleMate. All rights reserved.</p></div>
+    </footer>
+    
+    <script src="assets/js/main.js"></script>
+    <script>
+        function sendMessage(event) {
+            event.preventDefault();
+            const name = document.getElementById('contactName').value;
+            alert(`Thank you ${name}! Your message has been sent. We'll get back to you soon.`);
+            document.getElementById('contactName').value = '';
+            document.getElementById('contactEmail').value = '';
+            document.getElementById('contactSubject').value = '';
+            document.getElementById('contactMessage').value = '';
+        }
+        
+        updateCartCount();
+    </script>
+</body>
+</html>
